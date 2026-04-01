@@ -173,6 +173,7 @@
       );
     }
 
+    /* function to check real email*/
     function isValidEmail(email) {
       var regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
       return regex.test(email);
@@ -200,7 +201,7 @@
       var email = $('#regEmail').val().trim();
       var password = $('#regPassword').val();
       var confirmPassword = $('#regConfirmPassword').val();
-      var currency = $('#regCurrency').val();
+
       if (!name || !email || !password || !confirmPassword) { showAuthAlert('Please fill in all fields.', 'danger'); return; }
       if (!isValidEmail(email)) { showAuthAlert('Please enter a valid email address.', 'danger'); return; }
       if (password.length < 6) { showAuthAlert('Password must be at least 6 characters.', 'danger'); return; }
