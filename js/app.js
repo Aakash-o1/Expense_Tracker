@@ -328,6 +328,9 @@ function initDashboard() {
  * Syllabus: Bootstrap Modal API, multi-step forms, localStorage
  */
 function showOnboardingModal() {
+  var user = getCurrentUser() || {};
+  var userName = user.name || 'User';
+
   var html = '<div class="modal fade" id="onboardingModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">' +
     '<div class="modal-dialog modal-dialog-centered">' +
     '<div class="modal-content">' +
@@ -340,15 +343,22 @@ function showOnboardingModal() {
 
     // Step 1
     '<div class="onboarding-step active" id="obStep1">' +
-    '<h4 class="text-center mb-3" style="color:var(--text-primary);">👋 Welcome to BudgetWise!</h4>' +
+    '<h3 class="text-center mb-3" style="color:var(--text-primary);">👋 Welcome to BudgetWise!</h3>' +
+    '<h4 class="text-center mb-3" style="color:var(--text-primary);">Hello ' + userName + ' 👋</h4>' +
     '<p class="text-center mb-4" style="color:var(--text-muted);">Let\'s set up your account</p>' +
-    '<div class="mb-3"><label class="form-label">Your Full Name</label>' +
-    '<input type="text" class="form-control" id="obName" placeholder="Enter your name" required></div>' +
+    '<input type="hidden" id="obName" value="' + userName + '">' +
+    '<div class="mb-3">' +
+    '<label for="obCurrency" class="form-label">Preferred Currency</label>' +
+    '<select class="form-select" id="obCurrency" onchange="document.getElementById(\'obCurrencySymbol\').textContent = this.options[this.selectedIndex].text.charAt(0)">' +
+    '<option value="INR">₹ INR - Indian Rupee</option>' +
+    '<option value="USD">$ USD - US Dollar</option>' +
+    '<option value="EUR">€ EUR - Euro</option>' +
+    '<option value="GBP">£ GBP - British Pound</option>' +
+    '</select>' +
+    '</div>' +
     '<div class="mb-3"><label class="form-label">Monthly Income</label>' +
-    '<div class="input-group"><span class="input-group-text">₹</span>' +
+    '<div class="input-group"><span class="input-group-text" id="obCurrencySymbol">₹</span>' +
     '<input type="number" class="form-control" id="obIncome" placeholder="50000" min="0"></div></div>' +
-    '<div class="mb-3"><label class="form-label">Currency</label>' +
-    '<input type="text" class="form-control" value="₹ INR - Indian Rupee" readonly style="opacity:0.7;"></div>' +
     '<button class="btn btn-primary w-100" onclick="onboardingNext(2)">Next →</button>' +
     '</div>' +
 
@@ -397,19 +407,24 @@ function showOnboardingModal() {
 function onboardingNext(step) {
   // Validate step 1
   if (step === 2) {
-    var name = $('#obName').val().trim();
-    if (!name) { showAlert('Please enter your name.', 'danger'); return; }
+var name = $('#obName').val().trim();
+      if (!name) { showAlert('Please enter your name.', 'danger'); return; }
   }
 
   // Update step 3 summary
   if (step === 3) {
     var name = $('#obName').val().trim();
     var income = parseFloat($('#obIncome').val()) || 0;
+    var currency = $('#obCurrency').val() || 'INR';
     var totalBudget = 0;
     $('.ob-budget').each(function() { totalBudget += parseFloat($(this).val()) || 0; });
     $('#obWelcomeText').text('Welcome, ' + name + '! 👋');
-    $('#obIncomeDisplay').text(formatCurrency(income));
-    $('#obBudgetDisplay').text(formatCurrency(totalBudget));
+    
+    var symbols = {'INR':'₹', 'USD':'$', 'EUR':'€', 'GBP':'£'};
+    var symbol = symbols[currency] || '₹';
+    
+    $('#obIncomeDisplay').text(symbol + income.toLocaleString('en-IN'));
+    $('#obBudgetDisplay').text(symbol + totalBudget.toLocaleString('en-IN'));
   }
 
   $('.onboarding-step').removeClass('active');
@@ -432,12 +447,13 @@ function onboardingNext(step) {
 function completeOnboarding() {
   var name = $('#obName').val().trim();
   var income = parseFloat($('#obIncome').val()) || 0;
+  var currency = $('#obCurrency').val();
   var now = new Date();
   var month = now.getMonth() + 1;
   var year = now.getFullYear();
 
   // Update user profile
-  updateUser({ name: name, monthlyIncome: income });
+  updateUser({ name: name, monthlyIncome: income, currency: currency });
   $('#navUserName').text(name.split(' ')[0]);
 
   // Save budgets

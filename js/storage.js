@@ -68,12 +68,11 @@ function getUserByEmail(email) {
   return null;
 }
 
-function registerUser(name, email, password, currency) {
+function registerUser(name, email, password) {
   var user = {
     name: name,
     email: email,
     password: password,
-    currency: currency || 'INR',
     phone: '',
     monthlyIncome: 0,
     monthlyBudgetGoal: 0,

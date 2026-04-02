@@ -186,6 +186,7 @@
       if (!email || !password) { showAuthAlert('Please fill in all fields.', 'danger'); return; }
       if (!isValidEmail(email)) { showAuthAlert('Please enter a valid email address.', 'danger'); return; }
       var user = getUserByEmail(email);
+      
       if (user && user.password === password) {
         localStorage.setItem('currentUser', JSON.stringify(user));
         showAuthAlert('Login successful! Redirecting...', 'success');
@@ -207,7 +208,7 @@
       if (password.length < 6) { showAuthAlert('Password must be at least 6 characters.', 'danger'); return; }
       if (password !== confirmPassword) { showAuthAlert('Passwords do not match!', 'danger'); return; }
       if (getUserByEmail(email)) { showAuthAlert('An account with this email already exists. Please login.', 'warning'); switchTab('login'); return; }
-      registerUser(name, email, password, currency);
+      registerUser(name, email, password);
       showAuthAlert('Account created successfully! Redirecting...', 'success');
       setTimeout(function() { window.location.href = 'dashboard.html'; }, 500);
     }
