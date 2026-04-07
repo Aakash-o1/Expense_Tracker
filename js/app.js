@@ -1,21 +1,3 @@
-/**
- * app.js - Main JavaScript logic for BudgetWise
- * Handles page initialization, CRUD operations, filtering, pagination,
- * financial tips, weekly summary, savings goals, and report generation
- * 
- * Mumbai University NEP 2020 Syllabus Topics Covered:
- * - DOM manipulation (getElementById, querySelector, innerHTML)
- * - Event handling (onclick, onsubmit, onchange)
- * - Arrays and array methods (push, filter, forEach, map, sort, reduce)
- * - Objects and JSON (stringify, parse)
- * - Form validation with regex
- * - Date object usage
- * - Functions (regular and callback)
- * - jQuery DOM selection and manipulation
- * 
- * © 2026 BudgetWise. All Rights Reserved.
- */
-
 // ============================================
 // EXPENSE CATEGORIES with icons
 // Uses: Object literal for icon mapping
@@ -343,12 +325,11 @@ function showOnboardingModal() {
 
     // Step 1
     '<div class="onboarding-step active" id="obStep1">' +
-    '<h3 class="text-center mb-3" style="color:var(--text-primary);">👋 Welcome to BudgetWise!</h3>' +
-    '<h4 class="text-center mb-3" style="color:var(--text-primary);">Hello ' + userName + ' 👋</h4>' +
-    '<p class="text-center mb-4" style="color:var(--text-muted);">Let\'s set up your account</p>' +
+    '<h4 class="text-center mb-2" style="color:var(--text-primary); font-weight: 600;">Welcome, ' + userName + '! 👋</h4>' +
+    '<p class="text-center mb-4" style="color:var(--text-muted); font-size: 0.95rem;">Let\'s set up your account preferences.</p>' +
     '<input type="hidden" id="obName" value="' + userName + '">' +
     '<div class="mb-3">' +
-    '<label for="obCurrency" class="form-label">Preferred Currency</label>' +
+    '<label for="obCurrency" class="form-label" style="font-weight: 500; font-size: 0.95rem;">Preferred Currency</label>' +
     '<select class="form-select" id="obCurrency" onchange="document.getElementById(\'obCurrencySymbol\').textContent = this.options[this.selectedIndex].text.charAt(0)">' +
     '<option value="INR">₹ INR - Indian Rupee</option>' +
     '<option value="USD">$ USD - US Dollar</option>' +
@@ -356,39 +337,39 @@ function showOnboardingModal() {
     '<option value="GBP">£ GBP - British Pound</option>' +
     '</select>' +
     '</div>' +
-    '<div class="mb-3"><label class="form-label">Monthly Income</label>' +
-    '<div class="input-group"><span class="input-group-text" id="obCurrencySymbol">₹</span>' +
-    '<input type="number" class="form-control" id="obIncome" placeholder="50000" min="0"></div></div>' +
-    '<button class="btn btn-primary w-100" onclick="onboardingNext(2)">Next →</button>' +
+    '<div class="mb-4"><label class="form-label" style="font-weight: 500; font-size: 0.95rem;">Monthly Income</label>' +
+    '<div class="input-group input-group-lg"><span class="input-group-text bg-light" id="obCurrencySymbol">₹</span>' +
+    '<input type="number" class="form-control" id="obIncome" placeholder="e.g. 50000" min="0"></div></div>' +
+    '<button class="btn btn-primary w-100 fw-bold py-2" onclick="onboardingNext(2)">Next →</button>' +
     '</div>' +
 
     // Step 2
     '<div class="onboarding-step" id="obStep2">' +
-    '<h4 class="text-center mb-3" style="color:var(--text-primary);">📊 Set Your Monthly Budgets</h4>' +
-    '<p class="text-center mb-3" style="color:var(--text-muted);">Suggested amounts - feel free to edit</p>' +
-    '<div class="row g-2">' +
-    '<div class="col-6"><label class="form-label">🍔 Food</label><input type="number" class="form-control ob-budget" data-cat="Food" value="5000"></div>' +
-    '<div class="col-6"><label class="form-label">🚗 Transport</label><input type="number" class="form-control ob-budget" data-cat="Transport" value="3000"></div>' +
-    '<div class="col-6"><label class="form-label">📄 Bills</label><input type="number" class="form-control ob-budget" data-cat="Bills" value="5000"></div>' +
-    '<div class="col-6"><label class="form-label">🎮 Entertainment</label><input type="number" class="form-control ob-budget" data-cat="Entertainment" value="2000"></div>' +
-    '<div class="col-6"><label class="form-label">🛍️ Shopping</label><input type="number" class="form-control ob-budget" data-cat="Shopping" value="5000"></div>' +
-    '<div class="col-6"><label class="form-label">🏠 Rent</label><input type="number" class="form-control ob-budget" data-cat="Rent" value="10000"></div>' +
+    '<h4 class="text-center mb-2" style="color:var(--text-primary); font-weight: 600;">Monthly Budgets 📊</h4>' +
+    '<p class="text-center mb-4" style="color:var(--text-muted); font-size: 0.95rem;">Suggested amounts — feel free to adjust them</p>' +
+    '<div class="row g-3">' +
+    '<div class="col-6"><label class="form-label" style="font-size: 0.9rem; font-weight: 500;">🍔 Food</label><input type="number" class="form-control ob-budget" data-cat="Food" value="5000"></div>' +
+    '<div class="col-6"><label class="form-label" style="font-size: 0.9rem; font-weight: 500;">🚗 Transport</label><input type="number" class="form-control ob-budget" data-cat="Transport" value="3000"></div>' +
+    '<div class="col-6"><label class="form-label" style="font-size: 0.9rem; font-weight: 500;">📄 Bills</label><input type="number" class="form-control ob-budget" data-cat="Bills" value="5000"></div>' +
+    '<div class="col-6"><label class="form-label" style="font-size: 0.9rem; font-weight: 500;">🎮 Entertain</label><input type="number" class="form-control ob-budget" data-cat="Entertainment" value="2000"></div>' +
+    '<div class="col-6"><label class="form-label" style="font-size: 0.9rem; font-weight: 500;">🛍️ Shopping</label><input type="number" class="form-control ob-budget" data-cat="Shopping" value="5000"></div>' +
+    '<div class="col-6"><label class="form-label" style="font-size: 0.9rem; font-weight: 500;">🏠 Rent</label><input type="number" class="form-control ob-budget" data-cat="Rent" value="10000"></div>' +
     '</div>' +
-    '<div class="d-flex gap-2 mt-3">' +
-    '<button class="btn btn-outline-secondary flex-fill" onclick="onboardingNext(1)">← Back</button>' +
-    '<button class="btn btn-primary flex-fill" onclick="onboardingNext(3)">Next →</button>' +
+    '<div class="d-flex gap-2 mt-4">' +
+    '<button class="btn btn-outline-secondary flex-fill fw-bold py-2" onclick="onboardingNext(1)">← Back</button>' +
+    '<button class="btn btn-primary flex-fill fw-bold py-2" onclick="onboardingNext(3)">Next →</button>' +
     '</div>' +
     '</div>' +
 
     // Step 3
     '<div class="onboarding-step" id="obStep3">' +
-    '<h4 class="text-center mb-3" style="color:var(--text-primary);">✅ You\'re All Set!</h4>' +
-    '<div class="card mb-3"><div class="card-body text-center">' +
-    '<p style="font-size:1.3rem;color:var(--text-primary);" id="obWelcomeText">Welcome! 👋</p>' +
+    '<h4 class="text-center mb-4" style="color:var(--text-primary); font-weight: 600;">You\'re All Set! ✅</h4>' +
+    '<div class="card border-0 shadow-sm mb-4"><div class="card-body text-center py-4">' +
+    '<h5 class="mb-3" style="color:var(--text-primary); font-weight: 600;" id="obWelcomeText">Ready to go!</h5>' +
     '<p style="color:var(--text-secondary);">Monthly Income: <strong id="obIncomeDisplay">₹0</strong></p>' +
     '<p style="color:var(--text-secondary);">Total Budget Set: <strong id="obBudgetDisplay">₹0</strong></p>' +
     '</div></div>' +
-    '<button class="btn btn-primary w-100" onclick="completeOnboarding()">🚀 Go to Dashboard</button>' +
+    '<button class="btn btn-primary w-100 fw-bold py-2" onclick="completeOnboarding()">Go to Dashboard →</button>' +
     '</div>' +
 
     '</div></div></div></div>';
@@ -418,7 +399,7 @@ var name = $('#obName').val().trim();
     var currency = $('#obCurrency').val() || 'INR';
     var totalBudget = 0;
     $('.ob-budget').each(function() { totalBudget += parseFloat($(this).val()) || 0; });
-    $('#obWelcomeText').text('Welcome, ' + name + '! 👋');
+    $('#obWelcomeText').text('Ready to go, ' + name + '! 🚀');
     
     var symbols = {'INR':'₹', 'USD':'$', 'EUR':'€', 'GBP':'£'};
     var symbol = symbols[currency] || '₹';
@@ -660,7 +641,7 @@ function checkBudgetAlerts(month, year) {
   var income = getTotalIncome(month, year);
   var expenses = getTotalExpenses(month, year);
   if (income > 0) {
-    var savingsRate = (income - expenses) / income * 100;
+    var savingsRate = (income - expenses);
     if (savingsRate < 20) {
       showToast('💡 Tip: Your savings rate is below 20%. Consider reducing expenses.', 'info', 'low_savings');
     }
