@@ -275,7 +275,7 @@ function getTotalIncome(month, year) {
 function getTotalExpenses(month, year) {
   var transactions = getTransactionsByMonth(month, year);
   var total = 0;
-  transactions.forEach(function(t) {
+  transactions.forEach((t) => {
     if (t.type === 'expense') {
       total += t.amount;
     }

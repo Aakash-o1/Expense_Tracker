@@ -224,8 +224,13 @@ function initDashboard() {
   }
 
   // Calculate summary values for current month
-  var income = getTotalIncome(month, year);
+  // var data = localStorage.getItem('currentUser');
+  var salary = JSON.parse(localStorage.getItem('currentUser')).monthlyIncome;
+  // var salary = localStorage.getItem('currentUser').monthlyIncome;
+
+  var income = salary + getTotalIncome(month, year);
   var expenses = getTotalExpenses(month, year);
+
   var balance = income - expenses;
   var savingsRate = income > 0 ? ((income - expenses) / income * 100) : 0;
 
